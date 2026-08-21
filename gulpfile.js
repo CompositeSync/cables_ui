@@ -44,10 +44,10 @@ function _watch(done)
     buildWatcher.watch([".git/HEAD"], watchOptions, gulp.series(_scripts_ui_webpack));
     buildWatcher.watch(["../cables/build/*.js"], { "queue": false, ...watchOptions }, gulp.series(_scripts_ui_webpack));
     buildWatcher.watch(["../cables/build/corelibs/*.js"], { "queue": false, "events": ["change"], ...watchOptions }, gulp.series(_scripts_ui_webpack));
-    buildWatcher.watch(["src/ui/**/*.js", "src/ui/**/*.json", "src/ui/**/*.frag", "src/ui/**/*.vert", "../shared/client/**/*.js", "../shared/shared_constants.json"], watchOptions, gulp.series(_scripts_ui_webpack));
+    buildWatcher.watch(["src/ui/**/*.js", "src/ui/**/*.json", "src/ui/**/*.frag", "src/ui/**/*.vert", "../cables_shared/client/**/*.js", "../cables_shared/shared_constants.json"], watchOptions, gulp.series(_scripts_ui_webpack));
     buildWatcher.watch(["scss/**/*.scss"], watchOptions, gulp.series(_sass));
     buildWatcher.watch(["html/**/*.html"], watchOptions, gulp.series(_html_ui));
-    buildWatcher.watch("../shared/client/src/talkerapi.js", watchOptions, gulp.series(_scripts_talkerapi));
+    buildWatcher.watch("../cables_shared/client/src/talkerapi.js", watchOptions, gulp.series(_scripts_talkerapi));
     buildWatcher.watch("libs/**/*", watchOptions, gulp.series(_scripts_libs_ui));
     buildWatcher.watch("icons/**/*.svg", watchOptions, gulp.series(_svgcss));
     done();
